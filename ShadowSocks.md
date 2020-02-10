@@ -2,7 +2,7 @@ I've been searching for Shadow Socks documentation for a while. Unfortunately th
 
 ## Crypto Stream Layer
 
-Crypto stream is a first layer of data inside Shadow Socks stream. Crypto stream looks like this:
+Crypto stream is a first layer in Shadow Socks conncetion. Crypto stream looks like this:
 
 For chacha20:
 ```
