@@ -58,4 +58,4 @@ var bytesEncrypted = chaCha20.Encrypt(fromBuf, 0, toBuf, 0, fromBuf.Length);
 bytesEncrypted is just for convinience, I might extract interface out of it in future. For ChaCha bytesEncrypted is always equal to length because this is basically just a XOR with a secret block
 
 ### NOTE
-Algorythm is stateful. It contains a context of current block (including nonce, key, counter). It also includes bytes remained in block. Every call changes counter (if bytes remained in block is filled up at least once)
+Algorythm is stateful. It contains a context of current block (including nonce, key, counter). It also includes bytes remained in block. Every call changes bytes remained in block and a counter.
