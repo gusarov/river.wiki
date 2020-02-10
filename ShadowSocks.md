@@ -17,7 +17,7 @@ When you are going to write chacha20 encrypted data, first you send 8 bytes of t
 ### Algorythm state
 Symmetric algorythms have an IV (Initialization Vector) and Key (Secret Preshared Part). IV is a public while key is private.
 
-ChaCha20 IV contains Nonce and Counter (strictly speaking nonce is a big number that includes counter, to make every transfer unique, but only counter is actually ticking, so all text about ChaCha20 separate **static** nonce from **dynamic** counter).
+ChaCha20 IV contains Nonce and Counter. Strictly speaking nonce is a big number that includes counter, to make every transfer unique, but only counter is actually ticking and starts from 0 which allows to reduce nonce exchange to smaller size, so all text about ChaCha20 separate **static** nonce from **dynamic** counter.
 
 To start encryption both parties must initialize algorithm same way. You must have same IV (Nonce, Counter) and pre-shared Key.
 
