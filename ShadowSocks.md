@@ -21,7 +21,7 @@ ChaCha20 IV contains Nonce and Counter (strictly speaking nonce is a big number 
 
 To start encryption both parties must initialize algorithm same way. You must have same IV (Nonce, Counter) and pre-shared Key.
 
-**Key** usually have a fixed size, e.g. 32 bytes for ChaCha, but to have efficient key with easy sharing, passwords are usually used. To get 32 byte key out of a password, Key Derivation Function exists. Using multi-pass sliding hash function it allows to generate efficient key out of small password. Use ChaCha20.Kdf("p@$$word") to generate key out of password. 
+**Key** usually have a fixed size, e.g. 32 bytes for ChaCha, but to have efficient key with easy sharing, passwords are usually used. To get 32 byte key out of a password, Key Derivation Function exists. Using multi-pass sliding hash function it allows to generate efficient key out of small password. Use ```ChaCha20.Kdf("p@$$word")``` to generate key out of password. 
 
 **Counter** - encrypted stream starts from 0 counter and counter increments after every block. For ChaCha this is every 64 bytes. After current block finished, counter increments and the next block will be encrypted using new context, so it will be completely different.
 
