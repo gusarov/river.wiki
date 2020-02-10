@@ -8,5 +8,5 @@ Decision making when forwarding request:
 | ipv6 | true   |   |as dns| ||
 |domain|  null  |   |     ||
 |domain|  true  |   | as dns    ||
-|domain|  false |   |     ||
+|domain|  false |   | as IPv6 then as IPv4    ||
 
