@@ -31,10 +31,10 @@ byte[] nonce = GetNonce();
 new ChaCha20(key, nonce);
 ```
 
-you can use Key Deviation function manually:
+You can use Key Deviation function manually. There is an original ShadowSocks algorythm (MD5 based loop).
 
 ```cs
-byte[] key = ChaCha20.Kdf("p@$$word");
+byte[] key = ChaCha20.Kdf("p@$$word"); // generates 32 deterministic key
 ```
 
 Important difference of [River](https://www.nuget.org/packages/River/) from [CSharp-ChaCha20](https://www.nuget.org/packages/LibChaCha20/) is how partial block handled
