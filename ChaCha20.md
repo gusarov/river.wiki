@@ -48,7 +48,7 @@ Simple API:
 var encrypted = chaCha20.Encrypt(data);
 ```
 
-Full streaming API:
+Full streaming API (like ```Array.Copy```):
 ```cs
 var bytesEncrypted = chaCha20.Encrypt(fromBuf, 0, toBuf, 0, fromBuf.Length);
 ```
