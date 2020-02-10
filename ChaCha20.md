@@ -39,10 +39,12 @@ You can use Key Deviation Function manually. There is an original ShadowSocks fu
 byte[] key = ChaCha20.Kdf("p@$$word"); // generates 32-byte deterministic key
 ```
 
+### Important
 Important difference of [River](https://www.nuget.org/packages/River/) from [CSharp-ChaCha20](https://www.nuget.org/packages/LibChaCha20/) is how partial block handled
 
 if you have 80 bytes, both implementations will process it in two blocks (first 64 second 16) but if you call it second time, River keep track of how many bytes is processed in current block. So, next call river start with 16 bytes remained in block #2 while their implementation will continue from block #3 (which makes it unusable for streams).
 
+### API
 Simple API:
 ```cs
 var encrypted = chaCha20.Encrypt(data);
@@ -54,3 +56,6 @@ var bytesEncrypted = chaCha20.Encrypt(fromBuf, 0, toBuf, 0, fromBuf.Length);
 ```
 
 bytesEncrypted is just for convinience, I might extract interface out of it in future. For ChaCha bytesEncrypted is always equal to length because this is basically just a XOR with a secret block
+
+### NOTE
+Algorythm is stateful. It contains a context of current block (including nonce, key, counter). It also includes bytes remained in block. Every call changes counter (if bytes remained in block is filled up at least once)
