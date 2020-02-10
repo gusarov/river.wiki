@@ -43,5 +43,14 @@ Important difference of [River](https://www.nuget.org/packages/River/) from [CSh
 
 if you have 80 bytes, both implementations will process it in two blocks (first 64 second 16) but if you call it second time, River keep track of how many bytes is processed in current block. So, next call river start with 16 bytes remained in block #2 while their implementation will continue from block #3 (which makes it unusable for streams).
 
+Simple API:
 ```cs
+var encrypted = chaCha20.Encrypt(data);
 ```
+
+Full streaming API:
+```cs
+var bytesEncrypted = chaCha20.Encrypt(fromBuf, 0, toBuf, 0, fromBuf.Length);
+```
+
+bytesEncrypted is just for convinience, I might extract interface out of it in future. For ChaCha bytesEncrypted is always equal to length because this is basically just a XOR with a secret block
