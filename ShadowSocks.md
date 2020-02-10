@@ -28,7 +28,7 @@ To start encryption both parties must initialize algorithm same way. You must ha
 **Nonce** - to initialize public nonce same way, both parties performs nonce exchange at the beginning.
 
 ## Shadow Socks layer
-After the nonce you should send all the data via encryption. But what is the data inside encrypted stream? This is a tiny part of SOCKS5 protocol. Specifically, there is no Auth negotiation, there is no Stream Command, the only thing that you are sending is an **Address** in a SOCKS5 manner. And this message is not expecting any confirmation. So, right after you have send address, you should consider stream established to the target machine! If there is any error - Shadow Socks Server will disconnect you without any notice.
+After the nonce you should send all the data via encryption. But what is the data inside encrypted stream? This is a tiny part of SOCKS5 protocol. Specifically, there is no Auth negotiation, there is no Stream Command, the only thing that you are sending is an **Address** in a SOCKS5 manner. 
 
 ```
 [AddressType][Address][Port]
@@ -59,5 +59,8 @@ Example DNS:
 0x50 - Port 80 (Low 80)
 ```
 
+And this message is not expecting any confirmation like in socks. So, right after you have send address, you should consider stream established to the target machine! If there is any error - Shadow Socks Server will disconnect you without any notice.
 
+### Performance consideration
+From the very beginning I decided to have a buffer stream for shadow socks. There is no need to send Nonce, then send encrypted address.. instead I'm buffering all of this and only sending first network packet when client actually writes data. So, first network packet contains it all! Nonce, Address header and the first chunk of data.
 
