@@ -11,7 +11,7 @@ Here I will collect all the features and supported workflows.
 
 ### Protocols
 * [[SOCKS|SOCKS]]
-* [ShadowSocks|ShadowSocks]
+* [[ShadowSocks|ShadowSocks]]
 
 ### Encryption
-* [ChaCha20]
+* [[ChaCha20|ChaCha20]]
