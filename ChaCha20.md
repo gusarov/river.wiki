@@ -41,7 +41,7 @@ byte[] key = ChaCha20.Kdf("p@$$word"); // generates 32-byte deterministic key
 
 Important difference of [River](https://www.nuget.org/packages/River/) from [CSharp-ChaCha20](https://www.nuget.org/packages/LibChaCha20/) is how partial block handled
 
-if you have 80 bytes, both implementations will process it in two blocks (first 64 second 16) but if you call it second time, River keep track of how many bytes is processed in current block. So, next call river start with 16 bytes remained in block #2 while their implementation will continue from block #3.
+if you have 80 bytes, both implementations will process it in two blocks (first 64 second 16) but if you call it second time, River keep track of how many bytes is processed in current block. So, next call river start with 16 bytes remained in block #2 while their implementation will continue from block #3 (which makes it unusable for streams).
 
 ```cs
 ```
