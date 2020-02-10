@@ -9,7 +9,9 @@ stream.Write(data, 0, data.Length);
 var c = stream.Read(buf, 0, buf.Length);
 ```
 
-If you want to work manually with the cryptor:
+```ChaCha20Stream``` performs a nonce exchange in the beginning both for writer and reader. Algorythm starts from 0  counter and after that both reader and writer performs encryption with the same pre-shared key.
+
+If you want to work manually with the algorythm:
 
 ```cs
 new ChaCha20("p@$$word", 8); // create a cryptor for 8-byte nonce chacha20
