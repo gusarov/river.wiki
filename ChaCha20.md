@@ -1,4 +1,4 @@
-Initial .Net ChaCha20 Codebase is from the first .Net implementation by [Scott Bennett](https://github.com/sbennett1990/ChaCha20-csharp/blob/master/ChaCha20Cipher.cs). I also considered the NuGet package by [Kaarlo Räihä](https://github.com/mcraiha/CSharp-ChaCha20-NetStandard) This code significantly reworked to support streams and partial block. Also ChaChaStream is implemented on top of it to support simple wrapping of a network stream.
+Initial .Net ChaCha20 Codebase is from the first .Net implementation ```ChaCha20``` by [Scott Bennett](https://github.com/sbennett1990/ChaCha20-csharp/blob/master/ChaCha20Cipher.cs). I also considered the NuGet package by [Kaarlo Räihä](https://github.com/mcraiha/CSharp-ChaCha20-NetStandard) This code significantly reworked to support streams and partial block. Also ```ChaChaStream``` is implemented on top of it to support simple wrapping of a network stream.
 
 ```cs
 using River.ChaCha;
