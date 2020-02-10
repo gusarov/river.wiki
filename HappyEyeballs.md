@@ -1,7 +1,7 @@
 Decision making when forwarding request:
 
 |target|proxyDns|DNS|decision|comment|
-|------|--------|---|-----|-|
+|:----:|:------:|---|-----|-|
 | ipv4 |        |   | ipv4||
 | ipv4 |  true  |   | as dns| |
 | ipv6 |        |   |ipv6 | |
