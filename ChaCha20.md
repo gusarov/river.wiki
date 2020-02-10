@@ -12,8 +12,6 @@ var c = stream.Read(buf, 0, buf.Length);
 If you want to work manually with the cryptor:
 
 ```cs
-using River.ChaCha;
-
 new ChaCha20("p@$$word", 8); // create a cryptor for 8-byte nonce chacha20
 new ChaCha20("p@$$word", 12); // create a cryptor for 12-byte nonce chacha20-ietf
 ```
