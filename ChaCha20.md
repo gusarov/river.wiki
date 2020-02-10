@@ -33,7 +33,7 @@ byte[] nonce = GetNonce();
 new ChaCha20(key, nonce);
 ```
 
-You can use Key Deviation function manually. There is an original ShadowSocks algorythm (MD5 based loop).
+You can use Key Deviation Function manually. There is an original ShadowSocks function (MD5 based loop).
 
 ```cs
 byte[] key = ChaCha20.Kdf("p@$$word"); // generates 32-byte deterministic key
