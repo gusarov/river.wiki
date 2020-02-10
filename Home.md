@@ -10,8 +10,8 @@ Here I will collect all the features and supported workflows.
 * [Internal web server](https://github.com/gusarov/river/blob/develop/src/River.SelfService/RiverSelfService.cs) for statistics and remote administration
 
 ### Protocols
-* SOCKS
-* ShadowSocks
+* [[SOCKS|SOCKS]]
+* [ShadowSocks|ShadowSocks]
 
 ### Encryption
 * [ChaCha20]
