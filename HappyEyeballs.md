@@ -6,7 +6,7 @@ Decision making when forwarding request:
 | ipv4 |  true  |   | as dns| |
 | ipv6 |        |   |ipv6 | |
 | ipv6 | true   |   |as dns| ||
-|domain|  null  |   |     ||
+|domain|  null  |   | as dns    ||
 |domain|  true  |   | as dns    ||
 |domain|  false |   | as IPv6 then as IPv4    ||
 
